@@ -1,5 +1,5 @@
 // Núcleo Admin · funciona sin internet y se actualiza sola.
-const CACHE = 'nucleo-admin-v9';
+const CACHE = 'nucleo-admin-v10';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icons/brote-192.png', './icons/brote-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));
@@ -12,9 +12,9 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // la hoja de Google y las fuentes van directo
-  // Primero la red (para recibir cambios de la app); si no hay señal, la copia guardada.
+  // Primero la red, sin la caché del navegador (para recibir cada cambio apenas se publica); si no hay señal, la copia guardada.
   e.respondWith(
-    fetch(req).then((res) => {
+    fetch(req, { cache: 'no-store' }).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(req, copy));
       return res;
