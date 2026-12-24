@@ -471,8 +471,6 @@ table.grid { font-size:.8rem; }
       <div class="drawer-sep"></div>
       <a class="drawer-link" data-action="export">⬇️ Exportar respaldo</a>
       <a class="drawer-link" data-action="import">⬆️ Importar respaldo</a>
-      <a class="drawer-link" data-action="enrich">🔗 Enriquecer alumnas (fusionar)</a>
-      <a class="drawer-link" data-action="conectar">🔗 Conectar con mi hoja</a>
       <a class="drawer-link" data-action="actualizar">🔄 Actualizar desde la hoja</a>
       <a class="drawer-link danger" data-action="wipe">🧹 Limpiar este dispositivo</a>
       <div class="drawer-sep"></div>
@@ -1554,15 +1552,31 @@ table.grid { font-size:.8rem; }
     const tt = document.getElementById('toggleTiendaLink');
     if (tt) tt.textContent = mostrarT ? '💤 Ocultar Tienda' : '▶️ Mostrar Tienda';
   }
-  function openDrawer() { aplicarVisibilidadClases(); drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); }
-  function closeDrawer() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+  function openDrawer() {
+    aplicarVisibilidadClases(); drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
+    try { history.pushState({ nucleoDrawer: true }, '', location.href); } catch (_) {}
+  }
+  function cerrarDrawerDom() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+  // Cierra el menú quitando la entrada del historial que agregó al abrirse; lo que venga después (ir a una sección, abrir un cuadro) corre cuando ya se quitó.
+  let trasCerrarDrawer = null;
+  function closeDrawer(despues) {
+    const tenia = history.state && history.state.nucleoDrawer;
+    cerrarDrawerDom();
+    if (!tenia) { if (despues) despues(); return; }
+    trasCerrarDrawer = despues || null;
+    history.back();
+  }
+  window.addEventListener('popstate', () => {
+    if (drawer.classList.contains('open')) cerrarDrawerDom();
+    if (trasCerrarDrawer) { const f = trasCerrarDrawer; trasCerrarDrawer = null; setTimeout(f, 0); }
+  });
   $('#menuBtn').addEventListener('click', openDrawer);
   drawer.addEventListener('click', (e) => {
     if (e.target.matches('[data-close-drawer]')) return closeDrawer();
     const nav = e.target.closest('[data-nav]');
-    if (nav) { closeDrawer(); location.hash = nav.dataset.nav; }
+    if (nav) { const dest = nav.dataset.nav; closeDrawer(() => { location.hash = dest; }); }
     const act = e.target.closest('[data-action]');
-    if (act) { closeDrawer(); handleAction(act.dataset.action); }
+    if (act) { const a = act.dataset.action; closeDrawer(() => handleAction(a)); }
   });
 
   /* ── Navegación global (data-nav) ─────────────────────────── */
@@ -1754,7 +1768,7 @@ table.grid { font-size:.8rem; }
       offline:    { c: 'off',  t: 'Sin internet',                 f: '⚠️ Sin internet · tus cambios se guardan aquí y se suben solos al volver la señal' },
       clave:      { c: 'off',  t: 'Clave no válida',              f: '🔑 La clave no coincide · vuelve a conectar desde tu hoja' },
       fallo:      { c: 'off',  t: 'No conecta con la hoja',       f: '⚠️ No conecta con tu hoja: ' + (Store.lastError || 'error') },
-      local:      { c: 'off',  t: 'Sin conectar',                 f: '🔗 Sin conectar a tu hoja · menú › Conectar con mi hoja' },
+      local:      { c: 'off',  t: 'Sin conectar',                 f: '🔗 Sin conectar a tu hoja · en la hoja abre Cosecha viva › Conectar mi celular' },
     };
     const m = map[status] || map.local;
     if (dot) { dot.className = 'sync-dot ' + m.c; dot.title = m.t; }
