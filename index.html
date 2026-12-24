@@ -318,6 +318,58 @@ table.grid td.center, table.grid th.center { text-align:center; }
 .muted { color:var(--text3); }
 .nowrap { white-space:nowrap; }
 
+/* ── HUB 2026 (pestañas, tarjetas de color, barra inferior) ── */
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.hub-tabs { display:flex; gap:4px; padding:4px; background:#F1E8DA; border-radius:12px; margin-bottom:.9rem; }
+.hub-tabs a { flex:1; text-align:center; text-decoration:none; font-family:'Montserrat',sans-serif; font-size:.78rem; font-weight:500; padding:.55rem 0; border-radius:9px; color:#6E6862; }
+.hub-tabs a.on { background:#fff; color:#7A5230; font-weight:700; }
+.hub-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:.9rem; }
+.hub-cards .hc { border-radius:12px; padding:.65rem .8rem; font-family:'Montserrat',sans-serif; }
+.hub-cards .hc .l { font-size:.7rem; font-weight:600; }
+.hub-cards .hc .v { font-size:1.08rem; font-weight:700; margin-top:.1rem; font-variant-numeric:tabular-nums; }
+.hub-cards .hc.in { background:#E4ECE1; } .hub-cards .hc.in .l { color:#4F6B4B; } .hub-cards .hc.in .v { color:#3F5A3C; }
+.hub-cards .hc.out { background:#F4E1E5; } .hub-cards .hc.out .l { color:#8A4456; } .hub-cards .hc.out .v { color:#7A3A4A; }
+.hub-cards .hc.bal { grid-column:1/-1; background:#F6EDCB; display:flex; align-items:center; justify-content:space-between; }
+.hub-cards .hc.bal .l { color:#7A5A14; font-size:.78rem; } .hub-cards .hc.bal .v { color:#6A4C0E; margin:0; }
+.hub-quick { display:flex; gap:6px; align-items:stretch; }
+.hub-quick textarea { flex:1; min-width:0; resize:none; height:40px; min-height:40px; max-height:120px; box-sizing:border-box; border:1px solid var(--border); border-radius:10px; background:#fff; padding:.55rem .75rem; font-size:.85rem; line-height:1.35; }
+.hub-quick textarea:focus { outline:2px solid var(--accent-lo); border-color:var(--accent); }
+.hub-quick .hq-cam { width:40px; border:1px solid var(--border); border-radius:10px; background:var(--surface2); font-size:1.05rem; display:grid; place-items:center; }
+.hub-quick .hq-go { padding:0 .9rem; border:0; border-radius:10px; background:#C27E8C; color:#fff; font-family:'Montserrat',sans-serif; font-size:.78rem; font-weight:600; }
+.hub-actions { display:flex; gap:6px; margin:.55rem 0 1rem; }
+.hub-solid { flex:1; height:34px; border:0; border-radius:999px; color:#fff; font-family:'Montserrat',sans-serif; font-size:.78rem; font-weight:600; }
+.hub-solid.in { background:#6E8B6A; } .hub-solid.out { background:#9B4A5E; }
+.hub-sec { margin-bottom:1rem; }
+.hub-sec-h { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:.45rem; }
+.hub-sec-h h3 { font-family:'Playfair Display',serif; font-size:1.02rem; color:#4A4541; margin:0; }
+.hub-sec-h a { font-family:'Montserrat',sans-serif; font-size:.75rem; font-weight:600; color:#9B6B3E; text-decoration:none; }
+.hub-list { list-style:none; margin:0; padding:0; background:#fff; border:1px solid var(--border); border-radius:12px; }
+.hub-list li { display:flex; align-items:center; gap:10px; padding:.6rem .75rem; border-bottom:1px solid #F1E8DA; }
+.hub-list li:last-child { border-bottom:0; }
+.hl-ic { width:28px; height:28px; flex:0 0 28px; border-radius:8px; display:grid; place-items:center; font-family:'Montserrat',sans-serif; font-size:.7rem; font-weight:700; }
+.hl-ic.g { background:#EEF3EC; color:#4F6B4B; } .hl-ic.b { background:#E9EEF3; color:#4D6478; } .hl-ic.o { background:#F3EAD9; color:#7A5230; }
+.hl-ic.r { background:#F6E6E9; color:#8A4456; } .hl-ic.y { background:#F6EDCB; color:#7A5A14; }
+.hl-t { flex:1; min-width:0; display:flex; flex-direction:column; }
+.hl-d { font-size:.82rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hl-c { font-size:.68rem; color:var(--text3); }
+.hl-m { font-family:'Montserrat',sans-serif; font-size:.82rem; font-weight:600; white-space:nowrap; }
+.hl-m.out { color:#8A4456; } .hl-m.in { color:#4F6B4B; }
+.hub-empty { font-size:.85rem; color:var(--text3); padding:.6rem .2rem; }
+.hub-pagos { display:flex; gap:8px; }
+.hub-pagos .hp { flex:1; background:#fff; border:1px solid var(--border); border-radius:12px; padding:.6rem .75rem; }
+.hp-d { font-family:'Montserrat',sans-serif; font-size:.68rem; font-weight:600; color:#7A5230; }
+.hp-n { font-size:.82rem; margin-top:.1rem; } .hp-m { font-family:'Montserrat',sans-serif; font-size:.82rem; font-weight:700; }
+.tabbar { position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; justify-content:space-around; background:#fff; border-top:1px solid var(--border); padding:6px 4px calc(8px + env(safe-area-inset-bottom)); }
+.tabbar a, .tabbar button { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; text-decoration:none; background:none; border:0; font-family:'Montserrat',sans-serif; font-size:.66rem; font-weight:500; color:#7A6F66; padding:2px 0; cursor:pointer; }
+.tabbar svg { width:20px; height:20px; }
+.tabbar .on { color:#7A5230; font-weight:700; }
+.view { padding-bottom:6.5rem; }
+.fab { bottom:calc(76px + env(safe-area-inset-bottom)); }
+.btn { padding:.5rem .85rem; font-size:.84rem; }
+.btn.sm { padding:.34rem .62rem; font-size:.76rem; }
+.sumcard { padding:.6rem .75rem; }
+@media print { .tabbar { display:none !important; } }
+
 /* ── PRINT (reporte) ────────────────────────────────────────── */
 @media print {
   .topbar,.fab,.chip-actions,.btn,.drawer { display:none !important; }
@@ -373,6 +425,14 @@ table.grid td.center, table.grid th.center { text-align:center; }
 
   <!-- App view -->
   <main id="view" class="view"></main>
+  <!-- Barra inferior -->
+  <nav class="tabbar" id="tabbar" aria-label="Módulos">
+    <a href="#/hub" data-tab="hub"><svg viewBox="0 0 24 24" fill="none" stroke="#C89B6D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+    <a href="#/finanzas/ingresos" data-tab="finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="#7E93A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Finanzas</a>
+    <a href="#/pagos" data-tab="pagos"><svg viewBox="0 0 24 24" fill="none" stroke="#B77B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>Pagos</a>
+    <a href="#/reportes" data-tab="reportes"><svg viewBox="0 0 24 24" fill="none" stroke="#9B4A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Reportes</a>
+    <button type="button" id="tabMas"><svg viewBox="0 0 24 24" fill="none" stroke="#8FA98C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Más</button>
+  </nav>
 
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1685,49 +1745,59 @@ table.grid td.center, table.grid th.center { text-align:center; }
       { c: 'aho', ic: '🎯', name: 'Ahorros', nav: '#/ahorros', stat: `${Store.fondos().length} fondo${Store.fondos().length === 1 ? '' : 's'}${(() => { const t = Store.aportesFondo().reduce((s, a) => s + (a.tipo === 'retiro' ? -a.monto : a.monto), 0); return t ? ' · ' + money(t) : ''; })()}` },
     ].filter(Boolean);
 
+    const balTxt = bal < 0 ? '−' + money(-bal) : money(bal);
+    const movs = [
+      ...ingresosMes(state.mes).map(x => ({ x, tipo: 'in', cat: x.concepto || 'Ingreso' })),
+      ...egresosMes(state.mes).map(x => ({ x, tipo: 'out', cat: x.categoria || 'Egreso' })),
+    ].sort((a, b) => (b.x.fecha || '').localeCompare(a.x.fecha || '') || (b.x.createdAt || '').localeCompare(a.x.createdAt || '')).slice(0, 4);
+    const hoyDia = new Date().getDate();
+    const proximos = Store.pagosRecurrentes().filter(p => p.estado !== 'suspendido' && p.dia)
+      .map(p => ({ p, falta: (p.dia - hoyDia + 31) % 31 })).sort((a, b) => a.falta - b.falta).slice(0, 2);
+    const tono = (c) => { const k = (c || '').toLowerCase(); return /mercado|alimen/.test(k) ? 'g' : /suscrip|servic/.test(k) ? 'b' : /auto|bencin|transp/.test(k) ? 'o' : /regalo|donac|salud/.test(k) ? 'r' : 'y'; };
+
     view.innerHTML = `
-      <div class="page-head" style="text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem 1rem">
-        <h2 style="font-size:3rem;color:var(--m-fin);text-shadow:0 3px 8px rgba(126,147,166,.35)">Hub Central</h2>
-        <div class="sub">Hola Vicky 🎋 — ${mesLabel(state.mes)}</div>
+      <nav class="hub-tabs" aria-label="Secciones">
+        <a class="on" href="#/hub">Resumen</a>
+        <a href="#/finanzas/ingresos">Ingresos</a>
+        <a href="#/finanzas/egresos">Egresos</a>
+        <a href="#/pagos">Pagos</a>
+      </nav>
+
+      <div class="hub-cards">
+        <div class="hc in"><div class="l">Ingresos</div><div class="v">${money(ing)}</div></div>
+        <div class="hc out"><div class="l">Egresos</div><div class="v">${money(egr)}</div></div>
+        <div class="hc bal"><span class="l">Balance del mes</span><span class="v">${balTxt}</span></div>
       </div>
 
-      <div class="quick">
-        <div class="quick-row" style="align-items:stretch;gap:.5rem">
-          <textarea id="qInput" placeholder=""></textarea>
-          <button type="button" id="qCam" title="Subir foto o tomar foto" aria-label="Subir foto o tomar foto" style="width:54px;align-self:stretch;border:1px solid var(--border);border-radius:10px;background:var(--surface2);font-size:1.5rem;display:grid;place-items:center">📷</button>
-        </div>
-        <input type="file" id="qImg" accept="image/*" multiple hidden>
-        <div class="btn-row" style="margin-top:.6rem">
-          <button class="btn rosa" id="qGo" style="flex:1">Registrar</button>
-        </div>
-        <div class="quick-hint" id="qHint" style="font-style:normal;display:flex;flex-direction:column;gap:.3rem">
-          <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)">Elementos a registrar</span>
-          <span style="color:var(--text2);font-size:.9rem">Monto · Fecha · Descripción · Método de pago</span>
-        </div>
+      <div class="hub-quick">
+        <label for="qInput" class="sr-only">Registrar un movimiento</label>
+        <textarea id="qInput" rows="1" placeholder="Ej: bencina 20 mil efectivo"></textarea>
+        <button type="button" id="qCam" class="hq-cam" title="Subir foto o tomar foto" aria-label="Subir foto o tomar foto">📷</button>
+        <button type="button" class="hq-go" id="qGo">Registrar</button>
+      </div>
+      <input type="file" id="qImg" accept="image/*" multiple hidden>
+      <div class="quick-hint" id="qHint" style="font-style:normal;margin:.35rem .2rem 0"></div>
+
+      <div class="hub-actions">
+        <button class="hub-solid in" data-quick="ingreso">＋ Ingreso</button>
+        <button class="hub-solid out" data-quick="egreso">－ Egreso</button>
+        ${showClases ? '<button class="hub-solid" style="background:var(--m-cla)" data-nav="#/clases">✓ Asistencia</button>' : ''}
       </div>
 
-      <div class="sumstrip">
-        <div class="sumcard in"><div class="s-lab">Ingresos</div><div class="s-val">${money(ing)}</div></div>
-        <div class="sumcard out"><div class="s-lab">Egresos</div><div class="s-val">${money(egr)}</div></div>
-        <div class="sumcard balance"><div class="s-lab">Balance</div><div class="s-val ${bal >= 0 ? 'pos' : 'neg'}">${money(bal)}</div></div>
-      </div>
-      <div style="height:.6rem"></div>
+      <section class="hub-sec">
+        <div class="hub-sec-h"><h3>Últimos movimientos</h3><a href="#/finanzas/egresos">Ver todos</a></div>
+        ${movs.length ? `<ul class="hub-list">${movs.map(m => `
+          <li><span class="hl-ic ${m.tipo === 'in' ? 'g' : tono(m.cat)}">${esc((m.cat || '?').charAt(0).toUpperCase())}</span>
+            <span class="hl-t"><span class="hl-d">${esc(m.x.descripcion || m.cat)}</span><span class="hl-c">${esc(m.cat)}</span></span>
+            <span class="hl-m ${m.tipo}">${m.tipo === 'in' ? '+' : '−'}${money(m.x.monto)}</span></li>`).join('')}</ul>`
+          : `<div class="hub-empty">Sin movimientos en ${mesLabel(state.mes)}.</div>`}
+      </section>
 
-      <div class="chip-actions" style="justify-content:center">
-        <button class="btn rosa sm" data-quick="ingreso">＋ Nuevo ingreso</button>
-        <button class="btn rosa sm" data-quick="egreso">－ Nuevo egreso</button>
-        ${showClases ? '<button class="btn rosa sm" data-nav="#/clases">✓ Asistencia de hoy</button>' : ''}
-      </div>
-
-      <div class="section-title" style="text-align:center;font-size:1.33rem">Módulos</div>
-      <div class="mod-grid">
-        ${mods.map(m => `
-          <div class="mod-card ${m.c} ${m.soon ? 'soon' : ''}" ${m.nav ? `data-nav="${m.nav}"` : ''} style="${m.nav ? 'cursor:pointer' : ''}">
-            <div class="mc-icon">${m.ic}</div>
-            <div class="mc-name">${m.name}</div>
-            ${m.soon ? '<div class="mc-stat"><span class="mc-soon">Próximamente</span></div>' : ''}
-          </div>`).join('')}
-      </div>
+      ${proximos.length ? `<section class="hub-sec">
+        <div class="hub-sec-h"><h3>Próximos pagos</h3><a href="#/pagos">Ver pagos</a></div>
+        <div class="hub-pagos">${proximos.map(({ p }) => `
+          <div class="hp"><div class="hp-d">Día ${esc(String(p.dia))}</div><div class="hp-n">${esc(p.nombre)}</div><div class="hp-m">${money(p.monto)}</div></div>`).join('')}</div>
+      </section>` : ''}
     `;
 
     // ingreso rápido
@@ -3803,6 +3873,14 @@ ctxLine,
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
   }
   leerEnlaceConexion();
+  function marcarTab() {
+    const path = (location.hash || '#/hub').replace(/^#\//, '').split('/')[0] || 'hub';
+    document.querySelectorAll('#tabbar [data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === path));
+  }
+  window.addEventListener('hashchange', marcarTab);
+  marcarTab();
+  const tabMas = document.getElementById('tabMas');
+  if (tabMas) tabMas.addEventListener('click', openDrawer);
 
   /* ── Arranque ─────────────────────────────────────────────── */
   if (!location.hash) location.hash = '#/hub';
