@@ -1,5 +1,5 @@
 // Núcleo Admin · funciona sin internet y se actualiza sola.
-const CACHE = 'nucleo-admin-v8';
+const CACHE = 'nucleo-admin-v9';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icons/brote-192.png', './icons/brote-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));

@@ -423,7 +423,8 @@ table.grid td.center, table.grid th.center { text-align:center; }
 table.grid th { font-size:.66rem; letter-spacing:.02em; text-transform:none; background:#F7F1E6; }
 table.grid { font-size:.8rem; }
 .empty { padding:1.6rem 1rem; font-size:.88rem; }
-.toast { bottom:calc(84px + env(safe-area-inset-bottom)); }
+.toast { bottom:calc(84px + env(safe-area-inset-bottom)); opacity:0; visibility:hidden; pointer-events:none; transition:transform .28s cubic-bezier(.2,.9,.3,1.2), opacity .2s, visibility 0s linear .28s; }
+.toast.show { opacity:1; visibility:visible; transition:transform .28s cubic-bezier(.2,.9,.3,1.2), opacity .2s, visibility 0s; }
 .drawer-link { font-size:.9rem; padding:.6rem .6rem; }
 .month-pill { text-transform:none; letter-spacing:0; font-size:.74rem; color:#7A5230; background:#fff; border:1px solid var(--border); }
 .mod-card { border-top-width:1px; border-radius:12px; }
@@ -1775,7 +1776,7 @@ table.grid { font-size:.8rem; }
     if (dot) { dot.className = 'sync-dot ' + m.c; dot.title = m.t; }
     if (foot) foot.textContent = m.f;
     if (dot && !dot.dataset.tap) { dot.dataset.tap = '1'; dot.style.cursor = 'pointer'; dot.addEventListener('click', () => toast(($('#syncFoot') || {}).textContent || '')); }
-    if (status === 'synced' && !cloudToastShown) { cloudToastShown = true; toast('☁️ Al día con tu hoja'); }
+    if (status === 'synced' && !cloudToastShown) { cloudToastShown = true; toast('☁️ Al día con tu hoja', 2000); }
   }
 
   /* ══════════════════════════════════════════════════════════
