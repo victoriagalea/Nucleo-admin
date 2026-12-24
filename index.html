@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#FAF6ED">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Núcleo Admin">
+<meta name="apple-mobile-web-app-title" content="Cosecha viva">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/bambu-192.png">
 <link rel="apple-touch-icon" href="icons/bambu-192.png">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>Núcleo Admin</title>
+<title>Cosecha viva</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -384,7 +384,7 @@ table.grid td.center, table.grid th.center { text-align:center; }
   <header class="topbar">
     <button class="topbar-home" data-nav="#/hub" title="Ir al inicio">
       <span class="logo-dot"></span>
-      <span class="topbar-title">Núcleo <b>Admin</b></span>
+      <span class="topbar-title">Cosecha <b>viva</b></span>
     </button>
     <div class="topbar-actions">
       <span class="sync-dot off" id="syncDot" title="Modo local"></span>
@@ -3859,7 +3859,7 @@ ctxLine,
   function abrirConexion() {
     const c = Store.getConn() || { u: '', k: '' };
     openModal('Conectar con mi hoja', `
-      <p style="color:var(--text2)">Lo más fácil: en tu hoja abre el menú <b>Núcleo Admin › Conectar mi celular</b> y escanea el código. Si prefieres, pega aquí los datos.</p>
+      <p style="color:var(--text2)">Lo más fácil: en tu hoja abre el menú <b>Cosecha viva › Conectar mi celular</b> y escanea el código. Si prefieres, pega aquí los datos.</p>
       <div class="field"><label>Dirección del servicio</label><input id="cxU" type="url" value="${esc(c.u)}" placeholder="https://script.google.com/macros/s/.../exec"></div>
       <div class="field" style="margin-top:.6rem"><label>Clave</label><input id="cxK" type="password" value="${esc(c.k)}" autocomplete="off"></div>`,
       () => {

@@ -1,5 +1,5 @@
 /**
- * Núcleo Admin · conexión entre la app y esta hoja.
+ * Cosecha viva · conexión entre la app y esta hoja.
  * Va pegado en Extensiones > Apps Script de la hoja "Núcleo Admin · datos" (un solo archivo, Código.gs).
  * La app solo puede leer o guardar si envía la clave secreta que crea este script.
  */
@@ -19,7 +19,7 @@ var CON_MES = { ingresos: true, egresos: true };
 /* ── Menú dentro de la hoja ─────────────────────────────── */
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu('Núcleo Admin')
+    .createMenu('Cosecha viva')
     .addItem('Conectar mi celular', 'mostrarConexion')
     .addItem('Cambiar la clave (desconecta los celulares)', 'nuevaClave')
     .addToUi();
@@ -82,7 +82,7 @@ function mostrarConexion() {
     'google.script.run.guardarUrl(u);mostrar(u);};' +
     'document.getElementById("cambiar").onclick=function(e){e.preventDefault();document.getElementById("paso2").style.display="none";document.getElementById("paso1").style.display="block";};' +
     'if(C.url)mostrar(C.url);</script>';
-  SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(html).setWidth(420).setHeight(600), 'Conectar Núcleo Admin');
+  SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(html).setWidth(420).setHeight(600), 'Conectar Cosecha viva');
 }
 
 /* ── Servicio web ───────────────────────────────────────── */
