@@ -900,13 +900,21 @@ table.grid td.center, table.grid th.center { text-align:center; }
   async function llamar(body) {
     const c = Store.getConn();
     if (!c || !c.u || !c.k) throw Object.assign(new Error('sin conexión'), { code: 'noconn' });
-    const resp = await fetch(c.u, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(Object.assign({ clave: c.k }, body)),
-      redirect: 'follow',
-    });
-    const out = await resp.json();
+    if (!/\/exec(\?|$)/.test(c.u)) throw Object.assign(new Error('La dirección no termina en /exec'), { code: 'url' });
+    let resp;
+    try {
+      resp = await fetch(c.u, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ clave: c.k }, body)),
+        redirect: 'follow',
+      });
+    } catch (e) {
+      throw Object.assign(new Error(navigator.onLine === false ? 'sin internet' : 'la hoja no respondió (revisa que el acceso sea "Cualquier usuario")'), { code: navigator.onLine === false ? 'red' : 'acceso' });
+    }
+    let out;
+    try { out = await resp.json(); }
+    catch (e) { throw Object.assign(new Error('la hoja respondió con una página en vez de datos (revisa el acceso "Cualquier usuario")'), { code: 'acceso' }); }
     if (!out.ok) throw Object.assign(new Error(out.error || 'error'), { code: out.error === 'clave' ? 'clave' : 'server' });
     return out.data;
   }
@@ -929,9 +937,13 @@ table.grid td.center, table.grid th.center { text-align:center; }
     if (cambio && remoteCb) try { remoteCb(); } catch (_) {}
   }
 
+  Store.lastError = '';
   function fallo(e) {
-    if (e && e.code === 'clave') setStatus('clave');
-    else if (e && e.code === 'noconn') setStatus('local');
+    Store.lastError = (e && e.message) || '';
+    const code = e && e.code;
+    if (code === 'clave') setStatus('clave');
+    else if (code === 'noconn') setStatus('local');
+    else if (code === 'url' || code === 'acceso' || code === 'server') setStatus('fallo');
     else setStatus('offline');
   }
 
@@ -951,7 +963,7 @@ table.grid td.center, table.grid th.center { text-align:center; }
       setStatus('synced');
     } catch (e) {
       fallo(e);
-      if (!(e && (e.code === 'clave' || e.code === 'noconn'))) {
+      if (e && (e.code === 'red' || e.code === undefined)) {
         clearTimeout(retryTimer);
         retryTimer = setTimeout(flush, 20000);
       }
@@ -1623,11 +1635,13 @@ table.grid td.center, table.grid th.center { text-align:center; }
       connecting: { c: 'warn', t: 'Conectando con tu hoja…',      f: '☁️ Conectando con tu hoja…' },
       offline:    { c: 'off',  t: 'Sin internet',                 f: '⚠️ Sin internet · tus cambios se guardan aquí y se suben solos al volver la señal' },
       clave:      { c: 'off',  t: 'Clave no válida',              f: '🔑 La clave no coincide · vuelve a conectar desde tu hoja' },
+      fallo:      { c: 'off',  t: 'No conecta con la hoja',       f: '⚠️ No conecta con tu hoja: ' + (Store.lastError || 'error') },
       local:      { c: 'off',  t: 'Sin conectar',                 f: '🔗 Sin conectar a tu hoja · menú › Conectar con mi hoja' },
     };
     const m = map[status] || map.local;
     if (dot) { dot.className = 'sync-dot ' + m.c; dot.title = m.t; }
     if (foot) foot.textContent = m.f;
+    if (dot && !dot.dataset.tap) { dot.dataset.tap = '1'; dot.style.cursor = 'pointer'; dot.addEventListener('click', () => toast(($('#syncFoot') || {}).textContent || '')); }
     if (status === 'synced' && !cloudToastShown) { cloudToastShown = true; toast('☁️ Al día con tu hoja'); }
   }
 

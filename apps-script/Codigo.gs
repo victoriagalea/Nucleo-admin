@@ -41,29 +41,48 @@ function nuevaClave() {
   SpreadsheetApp.getUi().alert('Listo. La clave cambió: vuelve a usar "Conectar mi celular".');
 }
 
+function guardarUrl(u) {
+  PropertiesService.getScriptProperties().setProperty('URL_SERVICIO', String(u || '').trim());
+  return true;
+}
+
 function mostrarConexion() {
-  var url = ScriptApp.getService().getUrl() || '';
-  var html;
-  if (!url) {
-    html = '<div style="font-family:Arial;color:#9B4A5E;background:#f6dede;padding:12px;border-radius:8px">' +
-      'Primero publica el script: botón <b>Implementar</b> &gt; <b>Nueva implementación</b> &gt; tipo <b>Aplicación web</b>, ' +
-      '"Ejecutar como: yo" y "Quién tiene acceso: cualquier persona". Luego vuelve a abrir este menú.</div>';
-  } else {
-    var datos = Utilities.base64Encode(JSON.stringify({ u: url, k: obtenerClave_() }), Utilities.Charset.UTF_8);
-    var enlace = APP_URL + '#conectar=' + encodeURIComponent(datos);
-    var js = JSON.stringify(enlace).replace(/</g, '\\u003c');
-    html = '<div style="font-family:Arial;color:#555;background:#FAF6ED;padding:6px 10px">' +
-      '<h3 style="color:#B77B54;margin:6px 0">Escanea con la cámara de tu celular</h3>' +
-      '<div id="qr" style="display:flex;justify-content:center;background:#fff;padding:12px;border-radius:10px;margin:12px 0"></div>' +
-      '<a id="abrir" target="_blank" style="display:block;text-align:center;background:#C89B6D;color:#fff;border-radius:8px;padding:11px;text-decoration:none;margin:8px 0">Abrir en este dispositivo</a>' +
-      '<button id="copiar" style="display:block;width:100%;background:#C89B6D;color:#fff;border:0;border-radius:8px;padding:11px;font-size:15px;margin:8px 0;cursor:pointer">Copiar el enlace</button>' +
-      '<small style="color:#8a8a8a">Este enlace lleva tu clave privada. No lo compartas con nadie.</small></div>' +
-      '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>' +
-      '<script>var enlace=' + js + ';document.getElementById("abrir").href=enlace;' +
-      'new QRCode(document.getElementById("qr"),{text:enlace,width:260,height:260,correctLevel:QRCode.CorrectLevel.L});' +
-      'document.getElementById("copiar").onclick=function(){var t=document.createElement("textarea");t.value=enlace;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();this.textContent="Copiado ✓";};</script>';
+  var props = PropertiesService.getScriptProperties();
+  var url = props.getProperty('URL_SERVICIO') || '';
+  if (!/\/exec$/.test(url)) {
+    var auto = ScriptApp.getService().getUrl() || '';
+    url = /\/exec$/.test(auto) ? auto : '';
   }
-  SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(html).setWidth(420).setHeight(560), 'Conectar Núcleo Admin');
+  var cfg = JSON.stringify({ url: url, clave: obtenerClave_(), app: APP_URL }).replace(/</g, '\\u003c');
+  var html =
+    '<div style="font-family:Arial;color:#555;background:#FAF6ED;padding:6px 10px">' +
+    '<div id="paso1">' +
+    '<p style="margin:4px 0 8px">Pega la <b>URL de la aplicación web</b> (termina en <b>/exec</b>). La encuentras en el editor de Apps Script: <b>Implementar › Gestionar implementaciones</b>, botón Copiar.</p>' +
+    '<input id="u" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #d9cbb5;border-radius:8px" placeholder="https://script.google.com/macros/s/.../exec">' +
+    '<div id="err" style="color:#9B4A5E;font-size:13px;margin-top:6px"></div>' +
+    '<button id="gen" style="display:block;width:100%;background:#C89B6D;color:#fff;border:0;border-radius:8px;padding:11px;font-size:15px;margin:10px 0;cursor:pointer">Crear código para el celular</button>' +
+    '</div>' +
+    '<div id="paso2" style="display:none">' +
+    '<h3 style="color:#B77B54;margin:6px 0">Escanea con la cámara de tu celular</h3>' +
+    '<div id="qr" style="display:flex;justify-content:center;background:#fff;padding:12px;border-radius:10px;margin:12px 0"></div>' +
+    '<a id="abrir" target="_blank" style="display:block;text-align:center;background:#C89B6D;color:#fff;border-radius:8px;padding:11px;text-decoration:none;margin:8px 0">Abrir en este dispositivo</a>' +
+    '<button id="copiar" style="display:block;width:100%;background:#C89B6D;color:#fff;border:0;border-radius:8px;padding:11px;font-size:15px;margin:8px 0;cursor:pointer">Copiar el enlace</button>' +
+    '<a id="cambiar" href="#" style="color:#8a8a8a;font-size:13px">Cambiar la URL</a><br>' +
+    '<small style="color:#8a8a8a">Este enlace lleva tu clave privada. No lo compartas con nadie.</small></div></div>' +
+    '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>' +
+    '<script>var C=' + cfg + ';' +
+    'function mostrar(u){var enlace=C.app+"#conectar="+encodeURIComponent(btoa(JSON.stringify({u:u,k:C.clave})));' +
+    'document.getElementById("paso1").style.display="none";document.getElementById("paso2").style.display="block";' +
+    'document.getElementById("qr").innerHTML="";document.getElementById("abrir").href=enlace;' +
+    'new QRCode(document.getElementById("qr"),{text:enlace,width:260,height:260,correctLevel:QRCode.CorrectLevel.L});' +
+    'document.getElementById("copiar").onclick=function(){var t=document.createElement("textarea");t.value=enlace;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();this.textContent="Copiado ✓";};}' +
+    'document.getElementById("u").value=C.url;' +
+    'document.getElementById("gen").onclick=function(){var u=document.getElementById("u").value.trim();' +
+    'if(!/^https:\\/\\/script\\.google\\.com\\/.+\\/exec$/.test(u)){document.getElementById("err").textContent="La URL debe empezar con https://script.google.com/ y terminar en /exec (no en /dev).";return;}' +
+    'google.script.run.guardarUrl(u);mostrar(u);};' +
+    'document.getElementById("cambiar").onclick=function(e){e.preventDefault();document.getElementById("paso2").style.display="none";document.getElementById("paso1").style.display="block";};' +
+    'if(C.url)mostrar(C.url);</script>';
+  SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(html).setWidth(420).setHeight(600), 'Conectar Núcleo Admin');
 }
 
 /* ── Servicio web ───────────────────────────────────────── */
