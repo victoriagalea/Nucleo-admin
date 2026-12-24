@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#FAF6ED">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cosecha viva">
+<meta name="apple-mobile-web-app-title" content="COSECHA VIVA">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/bambu-192.png">
 <link rel="apple-touch-icon" href="icons/bambu-192.png">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>Cosecha viva</title>
+<title>COSECHA VIVA</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -336,6 +336,8 @@ table.grid td.center, table.grid th.center { text-align:center; }
 .hub-quick textarea:focus { outline:2px solid var(--accent-lo); border-color:var(--accent); }
 .hub-quick .hq-cam { width:40px; border:1px solid var(--border); border-radius:10px; background:var(--surface2); font-size:1.05rem; display:grid; place-items:center; }
 .hub-quick .hq-go { padding:0 .9rem; border:0; border-radius:10px; background:#C27E8C; color:#fff; font-family:'Montserrat',sans-serif; font-size:.78rem; font-weight:600; }
+.hq-note { font-size:.7rem; color:#8A8079; margin:.3rem .3rem 0; }
+.hub-quick + .hq-note + .quick-hint:empty { display:none; }
 .hub-actions { display:flex; gap:6px; margin:.55rem 0 1rem; }
 .hub-solid { flex:1; height:34px; border:0; border-radius:999px; color:#fff; font-family:'Montserrat',sans-serif; font-size:.78rem; font-weight:600; }
 .hub-solid.in { background:#6E8B6A; } .hub-solid.out { background:#9B4A5E; }
@@ -440,7 +442,7 @@ table.grid { font-size:.8rem; }
   <header class="topbar">
     <button class="topbar-home" data-nav="#/hub" title="Ir al inicio">
       <span class="logo-dot"></span>
-      <span class="topbar-title">Cosecha <b>viva</b></span>
+      <span class="topbar-title">COSECHA <b>VIVA</b></span>
     </button>
     <div class="topbar-actions">
       <span class="sync-dot off" id="syncDot" title="Modo local"></span>
@@ -1828,11 +1830,10 @@ table.grid { font-size:.8rem; }
       <div class="hub-quick">
         <label for="qInput" class="sr-only">Registrar un movimiento</label>
         <textarea id="qInput" rows="1" placeholder="Ej: bencina 20 mil efectivo"></textarea>
-        <button type="button" id="qCam" class="hq-cam" title="Subir foto o tomar foto" aria-label="Subir foto o tomar foto">📷</button>
         <button type="button" class="hq-go" id="qGo">Registrar</button>
       </div>
-      <input type="file" id="qImg" accept="image/*" multiple hidden>
-      <div class="quick-hint" id="qHint" style="font-style:normal;margin:.35rem .2rem 0"></div>
+      <div class="hq-note">(Monto · Fecha · Descripción · Método de pago)</div>
+      <div class="quick-hint" id="qHint" style="font-style:normal;margin:.2rem .2rem 0"></div>
 
       <div class="hub-actions">
         <button class="hub-solid in" data-quick="ingreso">＋ Ingreso</button>
