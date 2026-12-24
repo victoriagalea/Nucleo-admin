@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -369,6 +369,62 @@ table.grid td.center, table.grid th.center { text-align:center; }
 .btn.sm { padding:.34rem .62rem; font-size:.76rem; }
 .sumcard { padding:.6rem .75rem; }
 @media print { .tabbar { display:none !important; } }
+
+/* ── MÓDULOS con el diseño nuevo ─────────────────────────────── */
+:root { --shadow: none; --radius: 12px; --text: #5E5A55; --text2: #7A6F66; --rosa: #C27E8C; }
+.topbar { box-shadow:none; }
+.crumb { font-size:.72rem; margin-bottom:.35rem; }
+.crumb a { color:#9B6B3E; }
+.page-head { margin-bottom:.8rem; }
+.page-head h2 { font-size:1.35rem; font-weight:700; color:#4A4541; letter-spacing:0; }
+.page-head .sub { font-size:.82rem; }
+.seg { gap:4px; padding:4px; background:#F1E8DA; border-radius:12px; }
+.seg button { flex:1 1 auto; border:0; background:transparent; color:#6E6862; font-size:.78rem; font-weight:500; padding:.5rem .6rem; border-radius:9px; }
+.seg button.on { background:#fff; color:#7A5230; font-weight:700; }
+.sumstrip { gap:8px; margin-bottom:.9rem; }
+.sumcard { border:0; border-radius:12px; padding:.6rem .8rem; background:#F3E7D3; }
+.sumcard .s-lab { font-size:.7rem; font-weight:600; letter-spacing:0; text-transform:none; color:#7A5230; }
+.sumcard .s-val { font-size:1.05rem; font-weight:700; }
+.sumcard.in { background:#E4ECE1; } .sumcard.in .s-lab { color:#4F6B4B; } .sumcard.in .s-val { color:#3F5A3C; }
+.sumcard.out { background:#F4E1E5; } .sumcard.out .s-lab { color:#8A4456; } .sumcard.out .s-val { color:#7A3A4A; }
+.sumcard.balance { background:#F6EDCB; } .sumcard.balance .s-lab { color:#7A5A14; }
+.sumcard.balance .s-val.pos { color:#3F5A3C; } .sumcard.balance .s-val.neg { color:#7A3A4A; }
+.btn { border-radius:999px; background:#fff; border:1px solid var(--border); font-weight:600; color:#6E6862; }
+.btn.primary, .btn.rosa { background:#C27E8C; color:#fff; border-color:transparent; }
+.btn.danger { background:#fff; color:#9B4A5E; border-color:#E8CBD2; }
+.chip-actions { gap:6px; margin-bottom:.9rem; }
+.list { gap:6px; }
+.row-card { border-radius:12px; padding:.55rem .75rem; gap:.6rem; }
+.row-card .rc-title { font-size:.86rem; font-weight:600; color:#4A4541; }
+.row-card .rc-sub { font-size:.74rem; }
+.row-card .rc-note { font-size:.74rem; margin-top:.15rem; }
+.row-card .rc-amt { font-size:.88rem; font-weight:700; }
+.row-card .rc-amt.in { color:#4F6B4B; } .row-card .rc-amt.out { color:#8A4456; }
+.row-card.clickable:hover { border-color:#C89B6D; }
+.fin-sep { border-top:1px dashed #E3D3BC; opacity:1; margin:.3rem .4rem; }
+.badge { font-size:.6rem; letter-spacing:.02em; text-transform:none; font-weight:600; padding:.12rem .45rem; border-radius:999px; }
+.b-ok { background:#E4ECE1; color:#3F5A3C; } .b-warn { background:#F6EDCB; color:#6A4C0E; }
+.b-deb { background:#F4E1E5; color:#7A3A4A; } .b-neg { background:#E3E9EF; color:#3E5466; }
+.b-per { background:#F3E7D3; color:#7A5230; } .b-mix { background:#F6EDCB; color:#6A4C0E; }
+.b-sii { background:#F4E1E5; color:#7A3A4A; } .b-gray { background:#F1E8DA; color:#6E6862; }
+.rep-sec { border-radius:12px; padding:.8rem .9rem; margin-bottom:.8rem; }
+.rep-sec h3 { font-size:1rem; font-weight:700; color:#4A4541; margin-bottom:.5rem; padding-bottom:.35rem; border-bottom:1px solid #F1E8DA; }
+.rep-line { font-size:.84rem; padding:.22rem 0; }
+.rep-line.total { font-weight:700; border-top:1px solid #F1E8DA; }
+.sii-card { border-left:1px solid var(--border); border-radius:12px; }
+.sii-name { font-size:.9rem; font-weight:700; }
+.field label { font-size:.7rem; letter-spacing:.02em; text-transform:none; font-weight:600; color:#7A6F66; }
+.field input, .field select, .field textarea { background:#fff; border-radius:10px; padding:.5rem .65rem; font-size:.88rem; }
+.modal-head h3 { font-size:1.08rem; font-weight:700; color:#4A4541; }
+.modal-panel { border-radius:18px 18px 0 0; }
+.table-wrap { border-radius:12px; }
+table.grid th { font-size:.66rem; letter-spacing:.02em; text-transform:none; background:#F7F1E6; }
+table.grid { font-size:.8rem; }
+.empty { padding:1.6rem 1rem; font-size:.88rem; }
+.toast { bottom:calc(84px + env(safe-area-inset-bottom)); }
+.drawer-link { font-size:.9rem; padding:.6rem .6rem; }
+.month-pill { text-transform:none; letter-spacing:0; font-size:.74rem; color:#7A5230; background:#fff; border:1px solid var(--border); }
+.mod-card { border-top-width:1px; border-radius:12px; }
 
 /* ── PRINT (reporte) ────────────────────────────────────────── */
 @media print {
@@ -2299,12 +2355,12 @@ ctxLine,
       return ''; // sin pago este mes → sin marca (queda bajo el divisor)
     };
     view.innerHTML = `
-      <div class="crumb"><a data-nav="#/hub">Hub</a> › Alumnas</div>
+      <div class="crumb"><a data-nav="#/hub">Inicio</a> › Alumnas</div>
       <div class="page-head"><h2>Alumnas</h2></div>
       <div class="chip-actions"><button class="btn primary sm" id="addAl">＋ Nueva alumna</button><button class="btn sm" id="pegarInsc">📋 Pegar inscripción</button></div>
       ${alumnas.length ? `
         <div class="field" style="margin-bottom:.7rem"><input id="alBuscar" type="search" placeholder="🔍 Buscar alumna por nombre…" autocomplete="off"></div>
-        <div style="display:flex;align-items:center;justify-content:center;gap:.55rem;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--ok);border-radius:var(--radius);padding:.65rem 1rem;margin-bottom:.9rem;box-shadow:var(--shadow)">
+        <div style="display:flex;align-items:center;justify-content:center;gap:.55rem;background:#E4ECE1;border-radius:12px;padding:.65rem 1rem;margin-bottom:.9rem">
           <span style="font-size:1.15rem">🧘</span>
           <span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:.82rem;color:var(--text2)">Activas en ${mesLabel(state.mes)}</span>
           <span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.35rem;color:var(--ok);line-height:1">${activasCount}</span>
@@ -2560,7 +2616,7 @@ ctxLine,
     const clases = Store.clases().filter(c => inMes(c, state.mes))
       .sort((a, b) => b.fecha.localeCompare(a.fecha) || (b.horario || '').localeCompare(a.horario || '')); // más reciente (con hora) primero
     view.innerHTML = `
-      <div class="crumb"><a data-nav="#/hub">Hub</a> › Clases</div>
+      <div class="crumb"><a data-nav="#/hub">Inicio</a> › Clases</div>
       <div class="page-head"><h2>Clases y Asistencia</h2></div>
       <div class="chip-actions"><button class="btn primary sm" id="addClase">＋ Nueva sesión</button></div>
       ${clases.length ? `<div class="list">${clases.map(c => `
@@ -2674,7 +2730,7 @@ ctxLine,
       });
     const total = sum(items, x => x.monto);
     view.innerHTML = `
-      <div class="crumb"><a data-nav="#/hub">Hub</a> › Finanzas</div>
+      <div class="crumb"><a data-nav="#/hub">Inicio</a> › Finanzas</div>
       <div class="page-head"><h2>Finanzas</h2></div>
       <div class="seg" style="margin-bottom:1rem">
         <button class="${isIn ? 'on' : ''}" data-nav="#/finanzas/ingresos">Ingresos</button>
@@ -2930,7 +2986,7 @@ ctxLine,
     const top5 = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, 5);
 
     view.innerHTML = `
-      <div class="crumb"><a data-nav="#/hub">Hub</a> › Reportes</div>
+      <div class="crumb"><a data-nav="#/hub">Inicio</a> › Reportes</div>
       <div class="page-head"><h2>Reporte Mensual</h2></div>
       <div class="chip-actions">
         <button class="btn sm" id="mesPrev">← Mes anterior</button>
@@ -3048,7 +3104,7 @@ ctxLine,
       </div>`).join('');
 
     view.innerHTML = `
-      <div class="crumb"><a data-nav="#/hub">Hub</a> › Boletas SII</div>
+      <div class="crumb"><a data-nav="#/hub">Inicio</a> › Boletas SII</div>
       <div class="page-head"><h2>Boletas SII</h2></div>
       <div class="chip-actions">
         <button class="btn sm" id="mesPrev">← Mes anterior</button>
@@ -3189,7 +3245,7 @@ ctxLine,
       </div>` : '';
 
     view.innerHTML = `
-      <div class="crumb"><a data-nav="#/hub">Hub</a> › Presupuesto</div>
+      <div class="crumb"><a data-nav="#/hub">Inicio</a> › Presupuesto</div>
       <div class="page-head"><h2>Presupuesto</h2></div>
       <div class="chip-actions">
         <button class="btn sm" id="mesPrev">← Mes anterior</button>
@@ -3435,9 +3491,9 @@ ctxLine,
     const filaSus = (x) => `<div class="row-card" style="opacity:.55"><div class="rc-main"><div class="rc-title" style="text-decoration:line-through">${esc(x.nombre)}</div><div class="rc-sub">${esc(x.grupo)} · suspendido</div></div><div class="rc-amt" style="text-decoration:line-through">${money(x.monto)}</div></div>`;
     const grupos = [['Fijo', '🏠 Fijos'], ['Variable', '🛒 Variables'], ['Suscripción', '📲 Suscripciones']];
     view.innerHTML = `
-      <div class="crumb"><a data-nav="#/hub">Hub</a> › Pagos recurrentes</div>
+      <div class="crumb"><a data-nav="#/hub">Inicio</a> › Pagos recurrentes</div>
       <div class="page-head"><h2>Pagos recurrentes</h2></div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:.55rem;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--m-tie);border-radius:var(--radius);padding:.7rem 1rem;margin-bottom:.9rem;box-shadow:var(--shadow)">
+      <div style="display:flex;align-items:center;justify-content:center;gap:.55rem;background:#F3E7D3;border-radius:12px;padding:.7rem 1rem;margin-bottom:.9rem">
         <span style="font-size:1.15rem">🔁</span><span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:.82rem;color:var(--text2)">Total activo al mes · pesos chilenos</span>
         <span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.3rem;color:var(--m-tie)">${money(sum(act))}</span></div>
       ${items.length ? grupos.map(([g, titulo]) => {
@@ -3464,10 +3520,10 @@ ctxLine,
     const saldoDe = (fid) => aportes.filter(a => a.fondo_id === fid).reduce((s, a) => s + (a.tipo === 'retiro' ? -a.monto : a.monto), 0);
     const total = fondos.reduce((s, f) => s + saldoDe(f.id), 0);
     view.innerHTML = `
-      <div class="crumb"><a data-nav="#/hub">Hub</a> › Ahorros</div>
+      <div class="crumb"><a data-nav="#/hub">Inicio</a> › Ahorros</div>
       <div class="page-head"><h2>Ahorros</h2></div>
       <div class="chip-actions"><button class="btn primary sm" id="addFondo">＋ Nuevo fondo</button></div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:.55rem;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--ok);border-radius:var(--radius);padding:.7rem 1rem;margin-bottom:.9rem;box-shadow:var(--shadow)">
+      <div style="display:flex;align-items:center;justify-content:center;gap:.55rem;background:#E4ECE1;border-radius:12px;padding:.7rem 1rem;margin-bottom:.9rem">
         <span style="font-size:1.15rem">🐷</span><span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:.82rem;color:var(--text2)">Total ahorrado</span>
         <span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.3rem;color:var(--ok)">${money(total)}</span></div>
       ${fondos.length ? fondos.map(f => {
@@ -3547,7 +3603,7 @@ ctxLine,
     const netoLiq = liqMes.reduce((s, l) => s + (l.neto || 0), 0);
 
     view.innerHTML = `
-      <div class="crumb"><a data-nav="#/hub">Hub</a> › Tienda</div>
+      <div class="crumb"><a data-nav="#/hub">Inicio</a> › Tienda</div>
       <div class="page-head"><h2>Tienda</h2></div>
       <div class="chip-actions">
         <button class="btn primary sm" id="tNuevoProd">＋ Producto</button>
